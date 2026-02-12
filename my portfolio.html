@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Portfolio</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0b0f1a;
+color:white;
+overflow-x:hidden;
+}
+
+/* Scroll Progress */
+#progress{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+background:linear-gradient(90deg,#00f5ff,#ff00c8);
+width:0%;
+z-index:9999;
+}
+
+/* Cursor Glow */
+.cursor{
+position:fixed;
+width:25px;
+height:25px;
+border-radius:50%;
+background:radial-gradient(circle,#00f5ff 0%, transparent 70%);
+pointer-events:none;
+mix-blend-mode:screen;
+z-index:9998;
+}
+
+/* Particles */
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* Navbar */
+header{
+position:fixed;
+width:100%;
+top:0;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.05);
+z-index:1000;
+}
+header a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+header a:hover{color:#00f5ff;}
+
+/* Hero */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+.hero h1{
+font-size:60px;
+}
+.hero span{
+background:linear-gradient(90deg,#00f5ff,#ff00c8);
+-webkit-background-clip:text;
+color:transparent;
+}
+.hero button{
+margin-top:20px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:linear-gradient(90deg,#00f5ff,#ff00c8);
+color:white;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 20px #00f5ff;
+}
+
+/* Sections */
+section{
+padding:120px 10%;
+}
+h2{
+text-align:center;
+margin-bottom:60px;
+font-size:40px;
+}
+
+/* Cards */
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+justify-content:center;
+}
+.card{
+width:300px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.2);
+transition:0.4s;
+}
+.card:hover{
+transform:rotateY(8deg) rotateX(8deg) scale(1.05);
+box-shadow:0 0 30px #00f5ff;
+}
+
+/* Inputs */
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+background:rgba(255,255,255,0.1);
+color:white;
+}
+
+button.submit{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#00f5ff,#ff00c8);
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* Footer */
+footer{
+text-align:center;
+padding:30px;
+background:rgba(255,255,255,0.05);
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+<div class="cursor"></div>
+<canvas id="particles"></canvas>
+
+<header>
+<div>NELLY TECH</div>
+<div>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#payment">Hire Me</a>
+<a href="#contact">Contact</a>
+</div>
+</header>
+
+<section class="hero">
+<h1>I am <span id="typing"></span></h1>
+<p>NELLY TECH CREATIVE DEVELOPER</p>
+<button onclick="scrollToSection('payment')">Hire Me</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Me</h2>
+<div class="cards">
+<div class="card">
+<h3>Who I Am</h3>
+<p> AM NELLY IRENE .I build premium, high-performance websites with modern design and smooth animations.</p>
+</div>
+<div class="card">
+<h3>My Mission</h3>
+<p>Helping businesses grow online with powerful and visually stunning digital experiences.</p>
+</div>
+<div class="card">
+<h3>Why Choose Me</h3>
+<p>✔ Clean Code<br>✔ Fast Delivery<br>✔ Modern UI<br>✔ Professional Support</p>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Services</h2>
+<div class="cards">
+<div class="card"><h3>Web Design</h3><p>Luxury UI Interfaces</p></div>
+<div class="card"><h3>Development</h3><p>High Performance Apps</p></div>
+<div class="card"><h3>Brand Identity</h3><p>Premium Digital Presence</p></div>
+</div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+<h2>Hire Me</h2>
+<div class="cards">
+<div class="card">
+<h3>Select Package</h3>
+
+<select id="packageSelect">
+<option value="150">Basic Website - $150</option>
+<option value="350">Pro Website - $350</option>
+<option value="700">Premium Website - $700</option>
+</select>
+
+<h3>Total: $<span id="price">150</span></h3>
+
+<button class="submit" onclick="payNow()">Pay Now</button>
+
+<p style="font-size:13px;opacity:0.7;margin-top:10px;">
+Secure payment integration ready (Stripe / PayPal backend required)
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+<div class="cards">
+<div class="card">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="4" placeholder="Message"></textarea>
+<button class="submit">Send</button>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 NELLY TECH| All Rights Reserved</p>
+</footer>
+
+<script>
+
+/* Typing */
+const words=["a Visionary","a Creator","an Elite Developer"];
+let i=0,j=0,isDeleting=false;
+function type(){
+let current=words[i];
+let el=document.getElementById("typing");
+if(isDeleting){el.textContent=current.substring(0,j--);}
+else{el.textContent=current.substring(0,j++);}
+if(!isDeleting && j===current.length){
+setTimeout(()=>isDeleting=true,800);
+}
+else if(isDeleting && j===0){
+isDeleting=false;
+i=(i+1)%words.length;
+}
+setTimeout(type,isDeleting?50:100);
+}
+type();
+
+/* Scroll Progress */
+window.addEventListener("scroll",()=>{
+let scrollTop=document.documentElement.scrollTop;
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+document.getElementById("progress").style.width=(scrollTop/height)*100+"%";
+});
+
+/* Scroll */
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* Cursor Glow */
+const cursor=document.querySelector(".cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* Payment */
+const packageSelect=document.getElementById("packageSelect");
+const priceDisplay=document.getElementById("price");
+
+packageSelect.addEventListener("change",()=>{
+priceDisplay.textContent=packageSelect.value;
+});
+
+function payNow(){
+alert("Payment system ready for $" + packageSelect.value + ". Connect Stripe or PayPal backend.");
+}
+
+/* Particle Background */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00f5ff";
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.x+=p.dx;
+p.y+=p.dy;
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+
+</body>
+</html>
